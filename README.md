@@ -47,7 +47,15 @@ After creating a project from this template, replace or update:
 2. **`compatibilityDate`** — set it in `cloudflare.config.ts` to the date you create the new project (`YYYY-MM-DD`).
 3. **`LICENSE`** — update the copyright year and holder.
 4. **Git remote** — the new repo created by `gh repo create --template` already points to `origin`; remove any template-specific metadata if present.
-5. **Cloudflare auth** — run `cf auth login` (or set `CLOUDFLARE_API_TOKEN`) before the first deploy.
+5. **Cloudflare auth** — run `cf auth login` (or set `CLOUDFLARE_API_TOKEN`) before the first deploy. Keep the account ID in the `CLOUDFLARE_ACCOUNT_ID` environment variable rather than committing `accountId` to `cloudflare.config.ts`.
+6. **Public repo security** — this template and its derived projects are public: never commit secrets (`.dev.vars`, `.env*`, tokens, account IDs, keys), never put secrets in `VITE_*` env vars, and enable GitHub secret scanning, push protection, and Dependabot security updates:
+
+   ```bash
+   gh api -X PUT "repos/{owner}/{repo}/vulnerability-alerts"
+   gh api -X PUT "repos/{owner}/{repo}/automated-security-fixes"
+   ```
+
+   See the "Public repository and leak prevention" section in [`AGENTS.md`](./AGENTS.md) for the full rules.
 
 ## Configuration notes
 

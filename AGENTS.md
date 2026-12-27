@@ -65,6 +65,32 @@ Run all of these and fix every error before any commit or push:
   - Declare secrets as bindings in `cloudflare.config.ts` (`bindings.secret()`) and read them from `env`; use `.dev.vars` locally and `cf deploy --secrets-file` for production.
   - Never hardcode secret values in source code or client bundles. Anything shipped to the browser is public.
 
+## Public repository and leak prevention
+
+This repository and every project derived from this template are **public**. Treat everything committed—code, config, docs, tests, fixtures, commit messages, issues, PRs, and handoff docs—as permanently public. Git history is public and may already be cloned, cached, or forked; assume it cannot be reliably scrubbed.
+
+- **Never commit secrets or credentials**: API tokens (e.g. `CLOUDFLARE_API_TOKEN`), private keys, passwords, cookies/session data, OAuth client secrets, database connection strings, `.npmrc` auth tokens, or SSH keys.
+- **Never hardcode identifiers or private context**: no real Cloudflare resource IDs or account IDs (set `CLOUDFLARE_ACCOUNT_ID` in the environment instead of `accountId` in `cloudflare.config.ts`), internal hostnames, private URLs, customer/user data, or real data in tests and fixtures (use fakes and placeholders).
+- **Client bundles are public**: Vite inlines `import.meta.env.VITE_*` values into the shipped JavaScript. Never give a secret a `VITE_` prefix and never import secret values into anything under `src/`. Only values safe for anyone to read belong in client env vars.
+- **Cloudflare secrets**: declare secret bindings in `cloudflare.config.ts` with `bindings.secret()`, keep local values in `.dev.vars`, and pass production values with `cf deploy --secrets-file` or CI secrets. Never hardcode secrets in source.
+- **Never commit ignored files**: `.dev.vars*`, `.env*` (except `.env.example`, which holds placeholders only), `.claude/settings.local.json`, `.idea/`, `.vscode/*` (except `extensions.json`), `.cloudflare/`, `.wrangler/`, `dist/`, `coverage/`, and `node_modules/` are git-ignored. Do not bypass `.gitignore` with `git add -f`.
+- **Handoff docs are public too**: files in `docs/handoffs/` are committed like any other document. Scrub credentials, internal links, and private context before writing them.
+- **Commit identity**: for public repos, prefer a GitHub noreply email or a project alias as the git author rather than a personal email address.
+- **Before every commit / push**: review `git status` and `git diff --cached`, and confirm no secret or private value is staged. GitHub secret scanning and push protection are a backstop, not a substitute for review.
+- **If a secret is ever committed or pushed**: rotate/revoke it immediately. Removing it from commits or rewriting history is secondary—the exposed credential must be treated as compromised because public history may already be copied.
+
+### GitHub settings for derived public projects
+
+After creating a project from this template, verify these settings (public repos get secret scanning and push protection by default):
+
+```bash
+# Enable Dependabot vulnerability alerts and security updates
+gh api -X PUT "repos/{owner}/{repo}/vulnerability-alerts"
+gh api -X PUT "repos/{owner}/{repo}/automated-security-fixes"
+```
+
+Also confirm in GitHub Settings → Code security: secret scanning, push protection, Dependabot alerts, and Dependabot security updates are enabled; Actions default workflow permissions are read-only; and there are no unnecessary collaborators, deploy keys, or webhooks. Store CI credentials only in GitHub Actions secrets.
+
 ## Mobile-first UI
 
 - Design for small screens first; enhance at `sm:`, `md:`, `lg:` breakpoints.

@@ -30,3 +30,6 @@ pnpm-debug.log*
 .vscode/*
 !.vscode/extensions.json
 *.swp
+
+# AI assistant local settings (may contain local paths or credentials)
+.claude/settings.local.json
