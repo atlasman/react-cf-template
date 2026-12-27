@@ -116,6 +116,7 @@ Also confirm in GitHub Settings → Code security: secret scanning, push protect
 - `.github/dependabot.yml` — weekly dependency update checks
 - `docs/agents/` — per-repo configuration for the engineering skills
 - `docs/handoffs/` — handoff and relay prompt documents (minute-precision filenames)
+- `.claude/skills/init-project/` — `/init-project` skill that initializes a new project derived from this template
 
 ## Agent skills
 

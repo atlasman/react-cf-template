@@ -16,10 +16,12 @@ A minimal, modern starter template for building single-page applications with **
 ```bash
 gh repo create my-app --template atlasman/react-cf-template --public --clone
 cd my-app
-pnpm install
 ```
 
-Then run through the replacement checklist below.
+Then either:
+
+- In Claude Code, run `/init-project` — the project skill at `.claude/skills/init-project/SKILL.md` creates the repo if needed and automates renaming, metadata, dependency refresh, GitHub security settings, mattpocock-skills verification, the gates, and the first push; or
+- Run `pnpm install` and work through the replacement checklist below by hand.
 
 ## Commands
 
