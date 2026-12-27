@@ -72,6 +72,15 @@ Run all of these and fix every error before any commit or push:
 - Keep touch targets at least 44px, avoid horizontal overflow, and include the viewport meta tag in `index.html`.
 - Never show secrets or privileged data in client-side code.
 
+## Handoffs and relay prompts
+
+- All handoff documents and relay prompts (交接 / 接力 prompt) must be placed in `docs/handoffs/`. Do not put them elsewhere in the repo.
+- Every relay prompt filename must include the exact date and time to the minute, using the format `YYYY-dd-mm-HH-ii-{name}.md`:
+  - `YYYY` = year, `dd` = day of month, `mm` = month, `HH` = 24-hour hour, `ii` = minute (two digits each)
+  - `{name}` = short kebab-case description of the handoff
+  - Example: `2026-27-12-16-31-auth-refactor.md`
+- Use the current local time at the moment of writing; do not round or omit the minutes.
+
 ## Project layout
 
 - `index.html`, `src/main.tsx`, `src/App.tsx`, `src/index.css`, `src/App.test.ts`
@@ -79,3 +88,19 @@ Run all of these and fix every error before any commit or push:
 - `vite.config.ts`, `vitest.config.ts`, `tsconfig.json`
 - `pnpm-workspace.yaml` — pnpm build-script approvals
 - `.github/dependabot.yml` — weekly dependency update checks
+- `docs/agents/` — per-repo configuration for the engineering skills
+- `docs/handoffs/` — handoff and relay prompt documents (minute-precision filenames)
+
+## Agent skills
+
+### Issue tracker
+
+Issues live in GitHub Issues, managed with the `gh` CLI. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Default canonical labels: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
