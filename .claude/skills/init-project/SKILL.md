@@ -110,7 +110,13 @@ Done when: all five commands exit 0.
 
 ```bash
 git add -A
-git commit -m "chore: initialize <name> from react-cf-template"
+git commit -m "chore(init): initialize <name> from react-cf-template" \
+  -m "Initialize <name> from react-cf-template.
+
+- Set cloudflare.config.ts compatibilityDate to today
+- Configure repo-local commit identity and GitHub security settings
+- Install dependencies with pnpm and build-script approvals
+- Pass all required checks (fmt, lint, typecheck, test, build)"
 git push -u origin main
 ```
 

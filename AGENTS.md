@@ -98,13 +98,33 @@ Also confirm in GitHub Settings → Code security: secret scanning, push protect
 - Keep touch targets at least 44px, avoid horizontal overflow, and include the viewport meta tag in `index.html`.
 - Never show secrets or privileged data in client-side code.
 
+## Commit messages
+
+- Every commit message must follow [Conventional Commits](https://www.conventionalcommits.org/): `<type>(<scope>): <description>`.
+- Both `type` and `scope` are **mandatory** — never omit the scope, even for `docs`, `chore`, or `ci`.
+  - Allowed `type` values: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`.
+  - `scope` = short lowercase name of the affected area (e.g. `app`, `ui`, `worker`, `config`, `deps`, `docs`, `ci`).
+- The `description` is a concise imperative summary in the subject line.
+- The commit **body is mandatory** and must describe the change in detail: what changed, why it changed, and any notable implementation or migration notes. Separate the body from the subject with a blank line.
+- Example:
+
+  ```text
+  feat(ui): add responsive navigation bar
+
+  Add a mobile-first navigation component with a collapsible menu. The bar
+  adapts at `md:` to a horizontal layout, keeps touch targets at 44px, and
+  is covered by a renderToStaticMarkup test.
+
+  Refactor App to host the new navigation and update the existing snapshot.
+  ```
+
 ## Handoffs and relay prompts
 
-- All handoff documents and relay prompts (交接 / 接力 prompt) must be placed in `docs/handoffs/`. Do not put them elsewhere in the repo.
-- Every relay prompt filename must include the exact date and time to the minute, using the format `YYYY-dd-mm-HH-ii-{name}.md`:
-  - `YYYY` = year, `dd` = day of month, `mm` = month, `HH` = 24-hour hour, `ii` = minute (two digits each)
-  - `{name}` = short kebab-case description of the handoff
-  - Example: `2026-27-12-16-31-auth-refactor.md`
+- All handoff documents and relay prompts (交接 / 接力 prompt) must be placed in the current project's `docs/handoffs/` directory. Do not put them elsewhere in the repo.
+- Every relay prompt filename must include the exact date and time to the minute, using the format `YYYY-mm-dd-HH-ii-{filename}.md`:
+  - `YYYY` = year, `mm` = month, `dd` = day of month, `HH` = 24-hour hour, `ii` = minute (two digits each, zero-padded)
+  - `{filename}` = short kebab-case description of the handoff
+  - Example: `2026-12-30-11-24-fixed-bug.md`
 - Use the current local time at the moment of writing; do not round or omit the minutes.
 
 ## Project layout
